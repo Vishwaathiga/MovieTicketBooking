@@ -42,12 +42,17 @@ namespace MovieTicketBooking.Middleware
                 var authorizeData = endpoint.Metadata
                     .GetOrderedMetadata<IAuthorizeData>();
 
+                _logger.LogInformation(
+                       "Authorization metadata count:{count}",
+                       authorizeData.Count);
                 foreach (var authorization in authorizeData)
                 {
                     _logger.LogInformation(
                         "Authorization Policy: {Policy}, Roles: {Roles}",
                         authorization.Policy,
                         authorization.Roles);
+
+                   
                 }
 
                 var allowAnonymous = endpoint.Metadata
